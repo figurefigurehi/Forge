@@ -416,9 +416,46 @@ public class ForgePlugin extends JavaPlugin implements Listener {
             targets.add("vexbot:" + name); // VexBot team of the same name
             shown.add("team " + name);
         }
-        for (String raw : (mobs == null ? "" : mobs).split(",")) {
+                for (String raw : (mobs == null ? "" : mobs).split(",")) {
             String name = raw.trim().toLowerCase().replace(' ', '_');
             if (name.isEmpty()) continue;
             boolean known = false;
             for (org.bukkit.entity.EntityType type : org.bukkit.entity.EntityType.values()) {
-                if (type != org.bukkit.entity.EntityType.UNKNOWN 
+                if (type != org.bukkit.entity.EntityType.UNKNOWN && type.getKey().getKey().equals(name)) known = true;
+            }
+            if (!known) {
+                bad.add(raw.trim());
+                continue;
+            }
+            targets.add("mob:" + name);
+            shown.add(name);
+        }
+        for (String name : (players == null ? "" : players).split("[,\\s]+")) {
+            if (name.isEmpty()) continue;
+            if (!name.matches("[A-Za-z0-9_.\\-]+")) {
+                bad.add(name);
+                continue;
+            }
+            targets.add("player:" + name);
+            shown.add(name);
+        }
+        ItemMeta meta = held.getItemMeta();
+        meta.getPersistentDataContainer().set(nullKey, PersistentDataType.STRING, String.join(" ", targets));
+        meta.lore(List.of(plain(shown.isEmpty() ? "Right-click to choose targets"
+                : "Sends to the void: " + String.join(", ", shown), NamedTextColor.GRAY)));
+        held.setItemMeta(meta);
+        player.sendMessage(bad.isEmpty() ? "Totem saved." : "Saved, but skipped: " + String.join(", ", bad));
+    }
+
+    @Override
+    public boolean onCommand(CommandSender sender, Command command, String label, String[] args) {
+        if (args.length > 0 && args[0].equalsIgnoreCase("reload") && sender.hasPermission("forge.admin")) {
+            reloadConfig();
+            sender.sendMessage("Forge config reloaded.");
+        } else {
+            sender.sendMessage("Put a 3x3 floor of netherite blocks, an anvil on the middle one, and right-click "
+                    + "it. Sneak to use it as a normal anvil.");
+        }
+        return true;
+    }
+}
