@@ -1,0 +1,10 @@
+# Command used for vexbot:<team> targets. It is run by the console.
+vexbot-command: "vexbot team {team} tp {x} {y} {z}"
+# mob:<type> only takes mobs this close to the totem holder
+mob-radius: 100
+# seconds before the same holder can fire a Totem of Null again
+cooldown-seconds: 10
+# 0 = each enchantment's normal max level. A higher number raises every limit (up to 255)
+max-level: 0
+# tell the whole server when a Totem of Null pops
+broadcast: true
