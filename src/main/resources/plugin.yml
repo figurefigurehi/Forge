@@ -1,0 +1,17 @@
+name: Forge
+version: 1.0.0
+main: dev.forge.ForgePlugin
+api-version: '1.21.11'
+commands:
+  forge:
+    description: How to build the forge, or reload the config
+    usage: /forge [reload]
+permissions:
+  forge.use:
+    default: true
+  forge.admin:
+    default: op
+  nulltotem.use:
+    default: true
+  nulltotem.immune:
+    default: false
